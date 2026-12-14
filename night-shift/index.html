@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Shift: Agent ops setup</title>
+<meta name="description" content="How my AI coding sessions keep working while I am away: always-on orchestrators steered from the phone, a watchdog, a usage pacer across two subscriptions, and guards that keep the Mac awake and unblocked.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Night Shift: Agent ops setup">
+<meta property="og:description" content="How my AI coding sessions keep working while I am away: always-on orchestrators steered from the phone, a watchdog, a usage pacer across two subscriptions, and guards that keep the Mac awake and unblocked.">
+<meta property="og:url" content="https://denzil10.github.io/lab/night-shift/">
+<meta property="og:image" content="https://denzil10.github.io/lab/night-shift/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://denzil10.github.io/lab/night-shift/card.png">
+<link rel="canonical" href="https://denzil10.github.io/lab/night-shift/">
+<style>
+:root { --bg: #fbfaf7; --panel: #f2f0ea; --line: #dcd9d0; --ink: #0d0d0c; --ink-2: #4f4e4a; --ink-3: #7a7973; --accent: #2a78d6; --warm: #c4501f; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #171716; --panel: #212120; --line: #363633; --ink: #f0efea; --ink-2: #c3c2b8; --ink-3: #8e8d85; --accent: #6da7ec; --warm: #f08a5d; color-scheme: dark; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 ui-sans-serif, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+a { color: var(--accent); }
+h1 { font: 600 40px/1.1 "Iowan Old Style", Palatino, Georgia, serif; margin: 0 0 12px; letter-spacing: -0.02em; }
+.lede { color: var(--ink-2); margin: 0 0 28px; }
+ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+li a { font-weight: 600; font-size: 19px; }
+li span { float: right; font: 12px ui-monospace, Menlo, monospace; color: var(--ink-3); }
+li p { margin: 6px 0 0; color: var(--ink-2); }
+button { font: inherit; font-size: 15px; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+button[data-like] { color: var(--warm); }
+button:disabled { cursor: default; opacity: 0.8; }
+form { margin: 0 0 18px; }
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+textarea, input { display: block; width: 100%; box-sizing: border-box; margin: 6px 0 8px; font: inherit; font-weight: 400; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.sent { color: var(--ink-3); font-size: 14px; }
+.box { border-left: 3px solid var(--warm); padding: 2px 0 2px 16px; margin-top: 36px; }
+.note { color: var(--ink-3); font-size: 13px; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+.shots img { width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+.shots figcaption { color: var(--ink-2); font-size: 14px; margin-top: 6px; }
+figure { margin: 0; }
+.links a { margin-right: 18px; font-weight: 600; }
+.pitches { display: grid; gap: 10px; margin: 0 0 24px; }
+.pitches p { margin: 0; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: var(--ink-2); font-size: 15px; }
+.pitches b { color: var(--ink); }
+video { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+.cap { color: var(--ink-2); font-size: 14px; margin: 6px 0 24px; font-style: italic; }
+h2 { font: 600 24px/1.2 "Iowan Old Style", Palatino, Georgia, serif; margin: 36px 0 10px; }
+table { border-collapse: collapse; font-size: 15px; margin: 12px 0; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+figure.dia { margin: 26px 0 8px; overflow-x: auto; }
+figure.dia svg { width: 100%; min-width: 600px; height: auto; display: block; }
+.dia text { fill: var(--ink); font: 600 13px ui-sans-serif, -apple-system, sans-serif; }
+.dia text.s { fill: var(--ink-2); font-weight: 400; font-size: 12px; }
+.dia text.w { fill: #fff; font-weight: 600; font-size: 12px; }
+.dia .box { fill: var(--panel); stroke: var(--line); }
+.dia .model { stroke: var(--accent); stroke-width: 2; }
+.dia .gate { stroke: var(--warm); stroke-width: 2; }
+.dia .ln { stroke: var(--ink-3); stroke-width: 1.5; fill: none; }
+.dia .dash { stroke-dasharray: 4 4; }
+.dia .head { fill: var(--ink-3); }
+a.after { font-size: 14px; margin-left: 8px; }
+footer { margin-top: 48px; color: var(--ink-3); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+<p class="note"><a href="../">Tools</a> · Agent ops setup · 2026-12-14</p>
+<h1>Night Shift</h1>
+<p class="lede">How my AI coding sessions keep working while I am away: always-on orchestrators steered from the phone, a watchdog, a usage pacer across two subscriptions, and guards that keep the Mac awake and unblocked.</p>
+<div class="pitches"><p><b>If you hire AI engineers:</b> Operating long-running AI agents unattended: restart and identity checks, usage-aware routing between subscriptions, and plain-script guards for the failures models cannot see.</p><p><b>If you run a business:</b> The operations layer a team needs before its AI agents can run overnight: who restarts them, who pays, what happens when they get stuck.</p></div>
+<p class="links"><button data-like="night-shift">♥ I like it</button></p>
+
+<h2>The problem</h2>
+<p>I run most of my work through AI coding sessions on one Mac, and in December I had to run all of it from my phone for a month. Remote control apps cover the easy part: you can type into a session from the phone. They do not cover what happens when you are not looking. A session dies and nobody restarts it. A subscription hits its 5-hour limit at 2 a.m. and every job stops until morning. The Mac sleeps, installs an update and reboots to a disk-encryption prompt. A permission pop-up sits on screen and blocks the next click for hours.</p>
+<p>Night Shift is the set of small, boring parts that handle those cases without me.</p>
+<figure class="dia"><svg viewBox="0 0 680 300" role="img" aria-label="The phone talks to two always-on orchestrator sessions on the Mac through Remote Control. A watchdog every 2 minutes restarts a missing orchestrator, checks the account it runs on, and runs the usage pacer, which moves background jobs to whichever of two subscriptions has headroom. Orchestrators route work: to a background job when low on limits, to a specialist session when the context lives there, else do it directly. Mac guards: away mode (no sleep, no update reboot, auto-revert on a date) and a pop-up clearer after every turn."><defs><marker id="a-ns" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 L10 5 L0 10 z"/></marker></defs><rect class="box model" x="4" y="20" width="130" height="70" rx="8"/><text x="16" y="46">Phone</text><text class="s" x="16" y="64">Claude app,</text><text class="s" x="16" y="80">Remote Control</text><rect class="box model" x="190" y="20" width="200" height="70" rx="8"/><text x="202" y="46">Two orchestrators</text><text class="s" x="202" y="64">always on; one name =</text><text class="s" x="202" y="80">one conversation</text><path class="ln" d="M134 55 L188 55" marker-end="url(#a-ns)"/><rect class="box" x="446" y="8" width="230" height="44" rx="8"/><text x="458" y="28">Background job</text><text class="s" x="458" y="44">when the orchestrator is low on limits</text><rect class="box" x="446" y="60" width="230" height="44" rx="8"/><text x="458" y="80">Specialist session</text><text class="s" x="458" y="96">when the context lives there</text><path class="ln" d="M390 45 L444 30" marker-end="url(#a-ns)"/><path class="ln" d="M390 65 L444 82" marker-end="url(#a-ns)"/><text class="s" x="418" y="118" text-anchor="middle">else: does it itself</text><rect class="box gate" x="190" y="150" width="200" height="86" rx="8"/><text x="202" y="174">Watchdog, every 2 min</text><text class="s" x="202" y="192">restart a missing orchestrator</text><text class="s" x="202" y="208">refuse if signed in to the wrong org</text><text class="s" x="202" y="224">run the usage pacer</text><path class="ln dash" d="M290 150 L290 92" marker-end="url(#a-ns)"/><rect class="box gate" x="446" y="150" width="230" height="86" rx="8"/><text x="458" y="174">Usage pacer</text><text class="s" x="458" y="192">two subscriptions; switch when the</text><text class="s" x="458" y="208">5-hour window passes 90% or the other</text><text class="s" x="458" y="224">is 2+ days further behind its pace</text><path class="ln" d="M390 193 L444 193" marker-end="url(#a-ns)"/><rect class="box" x="4" y="150" width="150" height="86" rx="8"/><text x="16" y="174">Mac guards</text><text class="s" x="16" y="192">away mode: no sleep,</text><text class="s" x="16" y="208">no update reboot</text><text class="s" x="16" y="224">pop-up clearer per turn</text><text class="s" x="340" y="276" text-anchor="middle">Nothing here asks a model to decide. Each guard is a script with one rule, so it behaves the same at 3 a.m.</text></svg></figure>
+<p class="cap">The models do the work; plain scripts keep them alive, paid for and unblocked.</p>
+<h2>The parts</h2>
+<table><tr><th>Part</th><th>Rule</th></tr>
+<tr><td>Session registry</td><td>One name maps to one conversation. Restarts resume it, never fork it, and every restart keeps the session reachable from the phone.</td></tr>
+<tr><td>Watchdog</td><td>Every 2 minutes: an orchestrator that is gone gets restarted with its name and remote control. Before starting anything it checks which organization the login belongs to, and refuses if it is the wrong one.</td></tr>
+<tr><td>Usage pacer</td><td>Reads both subscriptions' 5-hour and weekly usage live (never cached numbers) and moves the main login when one is nearly spent, with a 30-minute cooldown and never while another session is busy.</td></tr>
+<tr><td>Backlog feeder</td><td>Queued tasks start only while a subscription is more than a quarter-day ahead of its weekly pace, so background work never eats the budget the live sessions need.</td></tr>
+<tr><td>Away mode</td><td>One command with a return date: no sleep, no automatic update reboots, display on. A root job reverts all of it on the date, so forgetting is safe.</td></tr>
+<tr><td>Pop-up clearer</td><td>A hook after every model turn closes banners and answers known system prompts. No AI involved.</td></tr></table>
+<h2>What broke, and the rule it left</h2>
+<p>One evening the watchdog started nothing for three and a half hours: its login had been switched to a different organization, and it dutifully kept trying. That is why it now checks the organization before it starts a session and logs a refusal instead.</p>
+<p>Another: after a restart, an orchestrator came back with its memory from three days earlier. The watchdog recorded only the first conversation branch, and each restart continues under a new id. It now records the id on every start.</p>
+<p class="note">Running since early December 2026 on one Mac with two Claude subscriptions. This is my own setup, not a product; the page describes it so you can build the same.</p>
+
+<div class="box">
+<form data-app="night-shift" data-kind="want"><label>Running agents overnight yourself? Tell me what keeps breaking.<textarea name="text" rows="3" maxlength="2000" placeholder="Your answer, in a line or two. Leave an email below if you want a reply."></textarea></label><button>Send</button> <span class="sent"></span></form>
+<form id="subscribe" data-app="night-shift" data-kind="subscribe" data-done="You are in. A short welcome email arrives within a day."><label>Get my next build first<input type="email" name="email" placeholder="you@example.com" required></label><p class="note">One email when I ship something new, including the complete version of Night Shift: what I built, the real numbers and a one-click vote on what I build next. Founder price if anything ever goes paid.</p><button>Subscribe</button> <span class="sent"></span></form>
+<form data-app="night-shift" data-kind="feedback"><label>Feedback, a bug or an idea for it<textarea name="text" rows="3" maxlength="2000" placeholder="What happened, or what it should do."></textarea></label><button>Send</button> <span class="sent"></span></form>
+<p class="note">The ♥, email and text boxes send what you enter, and which page it came from, to a Google Form only I read. Nothing else is collected and nothing is published. An email gets a welcome, then one email per new build; every email has a one-click unsubscribe.</p></div>
+<footer><p>By <a href="https://denzil10.github.io/">Denzil Nelson</a>, AI Engineer · <a href="https://github.com/Denzil10/lab">source</a></p></footer>
+</main>
+<script src="../signals.js"></script>
+</body>
+</html>

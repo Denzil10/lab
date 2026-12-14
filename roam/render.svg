@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Concept render: a small wheeled robot. A pan-tilt security camera sits on top as its eyes, an old Android phone mounted on the front is its face and voice, and a two-wheel base with a caster carries it.">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6efe3"/><stop offset="1" stop-color="#e6dccb"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b3f4a"/><stop offset="1" stop-color="#22252c"/></linearGradient>
+<linearGradient id="cam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dde3"/></linearGradient>
+<radialGradient id="lens" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#5c7cff"/><stop offset=".5" stop-color="#151a3a"/><stop offset="1" stop-color="#05060d"/></radialGradient>
+<linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14213d"/><stop offset="1" stop-color="#0b1226"/></linearGradient>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<ellipse cx="430" cy="560" rx="250" ry="26" fill="#000" opacity=".13"/>
+<!-- base -->
+<rect x="250" y="390" width="360" height="120" rx="40" fill="url(#body)"/>
+<rect x="270" y="404" width="320" height="10" rx="5" fill="#ffffff" opacity=".08"/>
+<circle cx="300" cy="512" r="46" fill="#15171c"/><circle cx="300" cy="512" r="20" fill="#4a4f5c"/>
+<circle cx="560" cy="512" r="46" fill="#15171c"/><circle cx="560" cy="512" r="20" fill="#4a4f5c"/>
+<circle cx="430" cy="538" r="16" fill="#2b2e36"/>
+<!-- mast -->
+<rect x="405" y="250" width="50" height="150" rx="12" fill="#2c3038"/>
+<!-- phone face -->
+<rect x="318" y="268" width="224" height="132" rx="20" fill="#0d0f14"/>
+<rect x="328" y="278" width="204" height="112" rx="12" fill="url(#screen)"/>
+<ellipse cx="392" cy="330" rx="20" ry="24" fill="#7fe3ff"/><ellipse cx="468" cy="330" rx="20" ry="24" fill="#7fe3ff"/>
+<path d="M404 366 Q430 380 456 366" stroke="#7fe3ff" stroke-width="6" fill="none" stroke-linecap="round"/>
+<!-- camera head -->
+<rect x="380" y="214" width="100" height="40" rx="10" fill="#c9ced6"/>
+<rect x="340" y="112" width="180" height="112" rx="52" fill="url(#cam)" stroke="#c3c8d0" stroke-width="2"/>
+<circle cx="430" cy="166" r="38" fill="#11131a"/><circle cx="430" cy="166" r="28" fill="url(#lens)"/><circle cx="420" cy="156" r="7" fill="#fff" opacity=".7"/>
+<circle cx="490" cy="136" r="5" fill="#3ddc84"/>
+<!-- labels -->
+<g font-family="ui-sans-serif,-apple-system,Segoe UI,sans-serif" fill="#1d1f24">
+<path d="M520 160 L700 120" stroke="#1d1f24" stroke-width="2"/><text x="710" y="112" font-size="30" font-weight="700">Eyes</text><text x="710" y="146" font-size="22" fill="#4f4e4a">a pan-tilt Wi-Fi security camera</text>
+<path d="M542 330 L700 300" stroke="#1d1f24" stroke-width="2"/><text x="710" y="292" font-size="30" font-weight="700">Face and voice</text><text x="710" y="326" font-size="22" fill="#4f4e4a">an old Android phone: screen, mic, speaker</text>
+<path d="M606 470 L700 480" stroke="#1d1f24" stroke-width="2"/><text x="710" y="472" font-size="30" font-weight="700">Legs</text><text x="710" y="506" font-size="22" fill="#4f4e4a">two motors, a caster, a small controller</text>
+<text x="60" y="78" font-size="40" font-weight="800">Roam</text><text x="60" y="110" font-size="22" fill="#4f4e4a">concept render, not built yet</text>
+<text x="710" y="580" font-size="22" fill="#4f4e4a">Brain: the agent setup that already runs my Mac</text>
+</g>
+</svg>

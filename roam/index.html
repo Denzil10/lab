@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roam: Concept: home robot</title>
+<meta name="description" content="A security camera for eyes, an old phone for a face and voice, two wheels, and the AI agent that already runs my Mac as its brain. Concept and design; nothing built as a robot yet.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Roam: Concept: home robot">
+<meta property="og:description" content="A security camera for eyes, an old phone for a face and voice, two wheels, and the AI agent that already runs my Mac as its brain. Concept and design; nothing built as a robot yet.">
+<meta property="og:url" content="https://denzil10.github.io/lab/roam/">
+<meta property="og:image" content="https://denzil10.github.io/lab/roam/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://denzil10.github.io/lab/roam/card.png">
+<link rel="canonical" href="https://denzil10.github.io/lab/roam/">
+<style>
+:root { --bg: #fbfaf7; --panel: #f2f0ea; --line: #dcd9d0; --ink: #0d0d0c; --ink-2: #4f4e4a; --ink-3: #7a7973; --accent: #2a78d6; --warm: #c4501f; color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #171716; --panel: #212120; --line: #363633; --ink: #f0efea; --ink-2: #c3c2b8; --ink-3: #8e8d85; --accent: #6da7ec; --warm: #f08a5d; color-scheme: dark; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 ui-sans-serif, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+a { color: var(--accent); }
+h1 { font: 600 40px/1.1 "Iowan Old Style", Palatino, Georgia, serif; margin: 0 0 12px; letter-spacing: -0.02em; }
+.lede { color: var(--ink-2); margin: 0 0 28px; }
+ul { list-style: none; padding: 0; display: grid; gap: 12px; }
+li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
+li a { font-weight: 600; font-size: 19px; }
+li span { float: right; font: 12px ui-monospace, Menlo, monospace; color: var(--ink-3); }
+li p { margin: 6px 0 0; color: var(--ink-2); }
+button { font: inherit; font-size: 15px; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+button[data-like] { color: var(--warm); }
+button:disabled { cursor: default; opacity: 0.8; }
+form { margin: 0 0 18px; }
+label { display: block; font-weight: 600; margin-bottom: 6px; }
+textarea, input { display: block; width: 100%; box-sizing: border-box; margin: 6px 0 8px; font: inherit; font-weight: 400; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.sent { color: var(--ink-3); font-size: 14px; }
+.box { border-left: 3px solid var(--warm); padding: 2px 0 2px 16px; margin-top: 36px; }
+.note { color: var(--ink-3); font-size: 13px; }
+.shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+.shots img { width: 100%; border: 1px solid var(--line); border-radius: 10px; }
+.shots figcaption { color: var(--ink-2); font-size: 14px; margin-top: 6px; }
+figure { margin: 0; }
+.links a { margin-right: 18px; font-weight: 600; }
+.pitches { display: grid; gap: 10px; margin: 0 0 24px; }
+.pitches p { margin: 0; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: var(--ink-2); font-size: 15px; }
+.pitches b { color: var(--ink); }
+video { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+.cap { color: var(--ink-2); font-size: 14px; margin: 6px 0 24px; font-style: italic; }
+h2 { font: 600 24px/1.2 "Iowan Old Style", Palatino, Georgia, serif; margin: 36px 0 10px; }
+table { border-collapse: collapse; font-size: 15px; margin: 12px 0; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+figure.dia { margin: 26px 0 8px; overflow-x: auto; }
+figure.dia svg { width: 100%; min-width: 600px; height: auto; display: block; }
+.dia text { fill: var(--ink); font: 600 13px ui-sans-serif, -apple-system, sans-serif; }
+.dia text.s { fill: var(--ink-2); font-weight: 400; font-size: 12px; }
+.dia text.w { fill: #fff; font-weight: 600; font-size: 12px; }
+.dia .box { fill: var(--panel); stroke: var(--line); }
+.dia .model { stroke: var(--accent); stroke-width: 2; }
+.dia .gate { stroke: var(--warm); stroke-width: 2; }
+.dia .ln { stroke: var(--ink-3); stroke-width: 1.5; fill: none; }
+.dia .dash { stroke-dasharray: 4 4; }
+.dia .head { fill: var(--ink-3); }
+a.after { font-size: 14px; margin-left: 8px; }
+footer { margin-top: 48px; color: var(--ink-3); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+<p class="note"><a href="../">Tools</a> · Concept: home robot · 2026-12-14</p>
+<h1>Roam</h1>
+<p class="lede">A security camera for eyes, an old phone for a face and voice, two wheels, and the AI agent that already runs my Mac as its brain. Concept and design; nothing built as a robot yet.</p>
+<div class="pitches"><p><b>If you hire AI engineers:</b> Extending an agent orchestrator into the physical world: a perceive, decide, act loop over a camera stream, speech and actuators, designed from parts that exist.</p><p><b>If you run a business:</b> A robot for homes or small shops built from cheap parts you own and an agent you run yourself, so it cannot be bricked when a company shuts down.</p></div>
+<p class="links"><a href="https://denzil10.github.io/blog/old-phone-security-camera-robot/">The write-up</a><button data-like="roam">♥ I like it</button></p>
+
+<img src="render.svg" alt="Concept render: a pan-tilt security camera on top as eyes, an old Android phone as face and voice, a two-wheel base." style="width:100%;border-radius:10px;border:1px solid var(--line)">
+<p class="cap">Concept render. Nothing on this page has been built as a robot yet; the brain is the part that exists.</p>
+<h2>The idea</h2>
+<p>My Mac already runs AI agent sessions for me around the clock: they read, write, open pages, drive the browser and answer from my phone (see <a href="../night-shift/">Night Shift</a> and <a href="../deck/">Deck</a>). What they cannot do is look around the room. A security camera can. An old phone has a screen, a microphone, a speaker and a battery. Put both on two motors and the same agent setup gets eyes and legs.</p>
+<figure class="dia"><svg viewBox="0 0 680 250" role="img" aria-label="Loop: the camera and the phone's mic feed a vision and speech model; the orchestrator agent decides; actions are drive, look, speak on the phone, notify a person, or run a Mac command through the Deck door. A fixed sensor or a schedule can wake the loop."><defs><marker id="a-rm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0 L10 5 L0 10 z"/></marker></defs><rect class="box" x="4" y="24" width="150" height="80" rx="8"/><text x="16" y="50">Perceive</text><text class="s" x="16" y="68">camera stream (RTSP)</text><text class="s" x="16" y="84">phone mic, sensors</text><rect class="box model" x="196" y="24" width="160" height="80" rx="8"/><text x="208" y="50">Vision + speech</text><text class="s" x="208" y="68">frames to a model,</text><text class="s" x="208" y="84">speech to text</text><rect class="box model" x="398" y="24" width="140" height="80" rx="8"/><text x="410" y="50">Orchestrator</text><text class="s" x="410" y="68">the agent that runs</text><text class="s" x="410" y="84">my Mac today</text><rect class="box gate" x="552" y="4" width="126" height="34" rx="8"/><text class="s" x="562" y="26">drive, pan, tilt</text><rect class="box gate" x="552" y="46" width="126" height="34" rx="8"/><text class="s" x="562" y="68">speak, show a face</text><rect class="box gate" x="552" y="88" width="126" height="34" rx="8"/><text class="s" x="562" y="110">notify a person</text><rect class="box gate" x="552" y="130" width="126" height="34" rx="8"/><text class="s" x="562" y="152">run a Mac action</text><path class="ln" d="M154 64 L194 64" marker-end="url(#a-rm)"/><path class="ln" d="M356 64 L396 64" marker-end="url(#a-rm)"/><path class="ln" d="M538 50 L550 22" marker-end="url(#a-rm)"/><path class="ln" d="M538 60 L550 62" marker-end="url(#a-rm)"/><path class="ln" d="M538 72 L550 104" marker-end="url(#a-rm)"/><path class="ln" d="M538 84 L550 146" marker-end="url(#a-rm)"/><rect class="box" x="196" y="160" width="300" height="56" rx="8"/><text x="208" y="184">Wake-ups</text><text class="s" x="208" y="202">a fixed sensor fires, a schedule, a voice line</text><path class="ln dash" d="M346 160 L346 106" marker-end="url(#a-rm)"/><text class="s" x="340" y="240" text-anchor="middle">Everything left of the actions is software I already run; the new parts are a wheel base and its driver.</text></svg></figure>
+<p class="cap">Same loop as my Mac agents, with a camera in front and wheels behind.</p>
+<h2>Why most home robots died, and why this one is different</h2>
+<p>Jibo, Anki's Vector and Embodied's Moxie each stopped working when the company or its servers went away; Amazon ended Astro for business. They were closed hardware tied to one company's cloud. This one is the opposite: parts you may already own, an agent you run yourself, open code. If I stop, it keeps working.</p>
+<p>The honest limit: for catching a fall, a fixed sensor in the room is faster than any robot. The robot's job is the second step: go there, look, talk, and tell a person what it saw. Same for "did I leave the stove on", "is the dog on the sofa" or "read me what is on the Mac's screen".</p>
+<h2>What I would build first</h2>
+<table><tr><th>Step</th><th>Done when</th></tr>
+<tr><td>1. Eyes</td><td>The agent can answer "what is in the living room?" from the camera stream.</td></tr>
+<tr><td>2. Voice</td><td>The old phone listens, answers and shows a face, all through the same agent.</td></tr>
+<tr><td>3. Legs</td><td>"Go check the kitchen" drives there on a cheap two-motor base and reports back.</td></tr>
+<tr><td>4. Duties</td><td>Scheduled rounds and sensor wake-ups, with a log you can read on the phone.</td></tr></table>
+
+<div class="box">
+<form data-app="roam" data-kind="want"><label>Should I build it? Tell me the first job you would give it.<textarea name="text" rows="3" maxlength="2000" placeholder="Your answer, in a line or two. Leave an email below if you want a reply."></textarea></label><button>Send</button> <span class="sent"></span></form>
+<form id="subscribe" data-app="roam" data-kind="subscribe" data-done="You are in. A short welcome email arrives within a day."><label>Get my next build first<input type="email" name="email" placeholder="you@example.com" required></label><p class="note">One email when I ship something new, including the complete version of Roam: what I built, the real numbers and a one-click vote on what I build next. Founder price if anything ever goes paid.</p><button>Subscribe</button> <span class="sent"></span></form>
+<form data-app="roam" data-kind="feedback"><label>Feedback, a bug or an idea for it<textarea name="text" rows="3" maxlength="2000" placeholder="What happened, or what it should do."></textarea></label><button>Send</button> <span class="sent"></span></form>
+<p class="note">The ♥, email and text boxes send what you enter, and which page it came from, to a Google Form only I read. Nothing else is collected and nothing is published. An email gets a welcome, then one email per new build; every email has a one-click unsubscribe.</p></div>
+<footer><p>By <a href="https://denzil10.github.io/">Denzil Nelson</a>, AI Engineer · <a href="https://github.com/Denzil10/lab">source</a></p></footer>
+</main>
+<script src="../signals.js"></script>
+</body>
+</html>

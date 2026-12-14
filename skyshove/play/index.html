@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>SKYSHOVE</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;height:100%;background:#0b1030;overflow:hidden;font-family:"Avenir Next","Helvetica Neue",Arial,sans-serif;color:#fff}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:2.2vh 3vw;pointer-events:none;text-shadow:0 .4vh 0 rgba(0,0,40,.55)}
+.big{font-size:7vh;font-weight:900;letter-spacing:.02em;line-height:1}
+.sub{font-size:2.6vh;font-weight:700;opacity:.9;letter-spacing:.12em;text-transform:uppercase}
+#center{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+#center h1{font-size:15vh;margin:0;letter-spacing:.06em;font-weight:900;background:linear-gradient(90deg,#46e6ff,#ffd84a,#ff7a3d);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 1vh 0 rgba(0,0,40,.5))}
+#center p{font-size:3.6vh;font-weight:700;margin:1.2vh 0;text-shadow:0 .4vh 0 rgba(0,0,40,.6)}
+#cam{position:fixed;right:2vw;bottom:2.5vh;width:24vw;max-width:460px;border-radius:1.4vh;border:.5vh solid #ffffff55;overflow:hidden;background:#000;aspect-ratio:4/3}
+#cam video,#cam canvas{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);object-fit:cover}
+#stats{position:fixed;left:1.5vw;bottom:1.5vh;font:1.9vh/1.35 ui-monospace,Menlo,monospace;background:#000a;padding:1vh 1.2vh;border-radius:.8vh;white-space:pre;pointer-events:none}
+#bar{position:fixed;left:50%;transform:translateX(-50%);bottom:1.6vh;width:32vw;height:1.6vh;background:#0006;border-radius:1vh;overflow:hidden}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#46e6ff,#ffd84a)}
+#tut{position:fixed;left:0;right:0;top:15vh;text-align:center;pointer-events:none;text-shadow:0 .5vh 0 rgba(0,0,40,.65)}
+#tut .dots{font-size:3.4vh;letter-spacing:.5em;color:#fff8}#tut .dots b{color:#5dff9a}#tut .dots u{text-decoration:none;color:#ffd84a}
+#tut h2{margin:.5vh 0;font-size:9vh;font-weight:900;letter-spacing:.03em}
+#tut p{margin:.4vh 0;font-size:4vh;font-weight:700}
+#tut .ok{font-size:11vh;color:#5dff9a;font-weight:900}#tut .skip{font-size:2.8vh;opacity:.75;font-weight:700}
+#hint{position:fixed;left:50%;transform:translateX(-50%);bottom:5vh;font-size:3.1vh;font-weight:800;letter-spacing:.06em;background:#0a1030b8;padding:1vh 2vw;border-radius:5vh;white-space:nowrap;display:none;pointer-events:none}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud"><div><div class="sub">Time</div><div class="big" id="t">0.0</div></div>
+<div style="text-align:center"><div class="sub">Height</div><div class="big" id="h">0 m</div></div>
+<div style="text-align:right"><div class="sub">Sparks</div><div class="big" id="s">0/0</div></div></div>
+<div id="center"></div><div id="tut"></div><div id="hint">PUSH DOWN = UP &nbsp;·&nbsp; SWEEP BACK = FORWARD &nbsp;·&nbsp; PUSH OFF PILLARS</div>
+<div id="bar"><i id="barfill"></i></div>
+<div id="cam"><video id="v" playsinline muted></video><canvas id="ov" width="640" height="480"></canvas></div>
+<div id="stats"></div>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script type="module" src="./src/main.js"></script>
+</body></html>

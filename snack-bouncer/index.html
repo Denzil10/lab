@@ -42,6 +42,25 @@ textarea, input { display: block; width: 100%; box-sizing: border-box; margin: 6
 .shots figcaption { color: var(--ink-2); font-size: 14px; margin-top: 6px; }
 figure { margin: 0; }
 .links a { margin-right: 18px; font-weight: 600; }
+.pitches { display: grid; gap: 10px; margin: 0 0 24px; }
+.pitches p { margin: 0; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: var(--ink-2); font-size: 15px; }
+.pitches b { color: var(--ink); }
+video { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+.cap { color: var(--ink-2); font-size: 14px; margin: 6px 0 24px; font-style: italic; }
+h2 { font: 600 24px/1.2 "Iowan Old Style", Palatino, Georgia, serif; margin: 36px 0 10px; }
+table { border-collapse: collapse; font-size: 15px; margin: 12px 0; width: 100%; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+figure.dia { margin: 26px 0 8px; overflow-x: auto; }
+figure.dia svg { width: 100%; min-width: 600px; height: auto; display: block; }
+.dia text { fill: var(--ink); font: 600 13px ui-sans-serif, -apple-system, sans-serif; }
+.dia text.s { fill: var(--ink-2); font-weight: 400; font-size: 12px; }
+.dia text.w { fill: #fff; font-weight: 600; font-size: 12px; }
+.dia .box { fill: var(--panel); stroke: var(--line); }
+.dia .model { stroke: var(--accent); stroke-width: 2; }
+.dia .gate { stroke: var(--warm); stroke-width: 2; }
+.dia .ln { stroke: var(--ink-3); stroke-width: 1.5; fill: none; }
+.dia .dash { stroke-dasharray: 4 4; }
+.dia .head { fill: var(--ink-3); }
 a.after { font-size: 14px; margin-left: 8px; }
 footer { margin-top: 48px; color: var(--ink-3); font-size: 13px; }
 </style>
@@ -51,9 +70,12 @@ footer { margin-top: 48px; color: var(--ink-3); font-size: 13px; }
 <p class="note"><a href="../">Tools</a> · Android app, preview · 2026-10-27</p>
 <h1>Snack Bouncer</h1>
 <p class="lede">Blocks the pay button in shopping and food-delivery apps while junk food sits in the cart; take it out and you&#x27;re in. On-device, no internet permission.</p>
+
 <p class="links"><a href="https://github.com/Denzil10/snack-bouncer/releases">Download</a><a href="https://github.com/Denzil10/snack-bouncer">Source</a><button data-like="snack-bouncer">♥ I like it</button></p>
 <div class="shots"><figure><img src="before.png" alt="Coca Cola in the cart: the bouncer blocks Zepto&#x27;s pay bar." loading="lazy"><figcaption>Coca Cola in the cart: the bouncer blocks Zepto&#x27;s pay bar.</figcaption></figure><figure><img src="after.png" alt="Coca Cola out: the bouncer steps aside and Pay Now is back." loading="lazy"><figcaption>Coca Cola out: the bouncer steps aside and Pay Now is back.</figcaption></figure></div>
+
 <div class="box">
+
 <form id="subscribe" data-app="snack-bouncer" data-kind="subscribe" data-done="You are in. A short welcome email arrives within a day."><label>Get my next build first<input type="email" name="email" placeholder="you@example.com" required></label><p class="note">One email when I ship something new, including the complete version of Snack Bouncer: what I built, the real numbers and a one-click vote on what I build next. Founder price if anything ever goes paid.</p><button>Subscribe</button> <span class="sent"></span></form>
 <form data-app="snack-bouncer" data-kind="feedback"><label>Feedback, a bug or an idea for it<textarea name="text" rows="3" maxlength="2000" placeholder="What happened, or what it should do."></textarea></label><button>Send</button> <span class="sent"></span></form>
 <p class="note">The ♥, email and text boxes send what you enter, and which page it came from, to a Google Form only I read. Nothing else is collected and nothing is published. An email gets a welcome, then one email per new build; every email has a one-click unsubscribe.</p></div>
