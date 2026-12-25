@@ -10,8 +10,8 @@ Free tools I build in public: apps, games and experiments. Live at https://denzi
 - [The Other Line](https://denzil10.github.io/lab/other-line/) ([source](https://github.com/Denzil10/other-line)): Pick the checkout line you'd join, then watch every line play out with a ghost of you in each, so you see exactly where you would have finished. Five trips a day, the same store for everyone.
 
 ## What next? You decide
-Each page has a ♥, a feedback box and a subscribe box (one email per new build); [the Tools page](https://denzil10.github.io/lab/#next) takes ideas for new ones. The most-wanted ones get built here.
+Each page has one vote button and one box for what you would change; [the Tools page](https://denzil10.github.io/lab/#next) takes ideas for new ones, and one email line covers everything new.
 
-The ♥, email and text boxes send what you enter, and which page it came from, to a Google Form only I read. Nothing else is collected and nothing is published. An email gets a welcome, then one email per new build; every email has a one-click unsubscribe. MIT licensed.
+Votes, notes and emails go to a private Google Form, with the name of the page they came from. Nothing is published and nothing else is collected. MIT licensed.
 
 — [Denzil Nelson](https://denzil10.github.io/) · [blog](https://denzil10.github.io/blog/)

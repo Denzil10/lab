@@ -1,4 +1,4 @@
-// Lab signals: posts a like, subscribe or unsubscribe email, feedback or idea to a Google Form (docs: lab README).
+// Lab signals: posts a vote, a note, or a subscribe or unsubscribe email to a Google Form (docs: lab README).
 (() => {
   const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSdvfY4HsiHT-1tpRGDg9jFBU5rEY5zu9IFSai8OsoSpmkxaew/formResponse", ENTRY = {"app": "entry.455481753", "kind": "entry.919979920", "email": "entry.121800902", "text": "entry.542581525"};
   const send = (app, kind, fields = {}) => {
@@ -6,17 +6,25 @@
     for (const [k, v] of Object.entries(fields)) body.set(ENTRY[k], v);
     return fetch(FORM, {method: "POST", mode: "no-cors", body});
   };
-  for (const b of document.querySelectorAll("button[data-like]")) {
-    const key = "lab-liked:" + b.dataset.like;
-    const done = () => { b.disabled = true; b.textContent = "♥ Liked"; };
+  for (const b of document.querySelectorAll("button[data-vote]")) {
+    const kind = b.dataset.vote, key = `lab-${kind === "like" ? "liked" : kind}:${b.dataset.app}`, label = b.textContent;
+    const done = () => { b.disabled = true; b.textContent = "Voted, thank you"; };
     if (localStorage.getItem(key)) done();
     b.addEventListener("click", () => {
-      done();  // before the request, so a double tap sends one like
-      send(b.dataset.like, "like").then(() => {
-        localStorage.setItem(key, "1");
-        if (!localStorage.getItem("lab-subscribed"))
-          b.insertAdjacentHTML("afterend", ' <a class="after" href="#subscribe">get the next one first ↓</a>');
-      }, () => { b.disabled = false; b.textContent = "♥ I like it"; });
+      done();  // before the request, so a double tap sends one vote
+      send(b.dataset.app, kind).then(() => localStorage.setItem(key, "1"),
+        () => { b.disabled = false; b.textContent = label; });
+    });
+  }
+  // Share: the phone's own share sheet, a copied link elsewhere. Sends no signal.
+  for (const b of document.querySelectorAll("button[data-share]")) {
+    const url = b.dataset.share, sheet = navigator.share && matchMedia("(pointer: coarse)").matches;
+    if (!sheet) b.textContent = "Copy link";
+    b.addEventListener("click", async () => {
+      if (sheet) return navigator.share({title: document.title, url}).catch(() => {});  // closed without sharing
+      try { await navigator.clipboard.writeText(url); b.textContent = "Link copied"; }
+      catch { prompt("Copy this link", url); }
+      setTimeout(() => { b.textContent = "Copy link"; }, 2000);
     });
   }
   for (const f of document.querySelectorAll("form[data-kind]")) {

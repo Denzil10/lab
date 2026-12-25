@@ -29,13 +29,21 @@ li a { font-weight: 600; font-size: 19px; }
 li span { float: right; font: 12px ui-monospace, Menlo, monospace; color: var(--ink-3); }
 li p { margin: 6px 0 0; color: var(--ink-2); }
 button { font: inherit; font-size: 15px; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
-button[data-like] { color: var(--warm); }
+.top { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 28px; }
+.top button, .top a { font: inherit; font-weight: 600; padding: 10px 20px; border-radius: 8px; }
+.main, button.main { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); text-decoration: none; }
+a.main:hover, button.main:not(:disabled):hover { background: var(--accent); border-color: var(--accent); }
+button[data-vote="like"] { border-color: var(--warm); color: var(--warm); font-weight: 600; padding: 10px 20px; }
 button:disabled { cursor: default; opacity: 0.8; }
-form { margin: 0 0 18px; }
+form { margin: 0 0 28px; }
 label { display: block; font-weight: 600; margin-bottom: 6px; }
 textarea, input { display: block; width: 100%; box-sizing: border-box; margin: 6px 0 8px; font: inherit; font-weight: 400; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
 .sent { color: var(--ink-3); font-size: 14px; }
-.box { border-left: 3px solid var(--warm); padding: 2px 0 2px 16px; margin-top: 36px; }
+.row { display: flex; gap: 8px; }
+.row input { flex: 1; min-width: 0; margin: 0; }
+form .note { margin: 6px 0 0; }
+.asks { border-top: 1px solid var(--line); padding-top: 28px; margin-top: 48px; }
+.asks > p:first-child { margin: 0 0 28px; }
 .note { color: var(--ink-3); font-size: 13px; }
 .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
 .shots img { width: 100%; border: 1px solid var(--line); border-radius: 10px; }
@@ -61,7 +69,6 @@ figure.dia svg { width: 100%; min-width: 600px; height: auto; display: block; }
 .dia .ln { stroke: var(--ink-3); stroke-width: 1.5; fill: none; }
 .dia .dash { stroke-dasharray: 4 4; }
 .dia .head { fill: var(--ink-3); }
-a.after { font-size: 14px; margin-left: 8px; }
 footer { margin-top: 48px; color: var(--ink-3); font-size: 13px; }
 </style>
 </head>
@@ -70,8 +77,8 @@ footer { margin-top: 48px; color: var(--ink-3); font-size: 13px; }
 <p class="note"><a href="../">Tools</a> · Browser game, webcam only · 2026-12-14</p>
 <h1>Skyshove</h1>
 <p class="lede">Climb a spiral of sky islands by pushing the ground and pillars with your bare hands. A laptop webcam is the only controller: no headset, no install.</p>
+<p class="top"><a class="main" href="play/">Play it</a><button data-share="https://denzil10.github.io/lab/skyshove/">Share</button></p>
 <div class="pitches"><p><b>If you hire AI engineers:</b> Real-time computer vision in the browser: MediaPipe hand tracking on the GPU feeding a physics loop, camera-to-render latency measured at p50 28-34 ms, with a headless end-to-end test on a synthetic camera feed.</p><p><b>If you run a business:</b> Motion games and fitness or therapy exercises that run on any laptop with a webcam, from a link: no hardware to ship, nothing to install.</p></div><video src="demo.mp4" poster="poster.jpg" controls muted playsinline loop preload="metadata"></video><p class="cap">Real tracking, recorded headless: the guided first run passes each step on the hand motion in a synthetic camera clip (the stock photo is blurred here; the cyan and orange outlines are the tracked hands).</p>
-<p class="links"><a href="play/">Play it now</a><a href="https://denzil10.github.io/blog/webcam-games-no-headset/">The write-up</a><button data-like="skyshove">♥ I like it</button></p>
 
 <h2>How to play</h2>
 <p>Open it on a laptop with a webcam, sit back so both hands are in view, and allow the camera. Your hands become two gloves in the world. Press a glove down on a platform and you launch upward; keep a hand low and pull it toward your chest and you fly forward; swing a hand sideways into a yellow pillar and you kick off it. Collect the five sparks, touch the crown, beat your time. A guided first run waits for each real motion before moving on. No headset, no controller, no install, seated.</p>
@@ -87,12 +94,9 @@ footer { margin-top: 48px; color: var(--ink-3); font-size: 13px; }
 <tr><td>Camera frame to rendered frame</td><td>p50 28-34 ms, p95 36-43 ms</td></tr></table>
 <p class="note">Not included: the webcam's own sensor and USB delay (typically another 40-80 ms). It has been tested on that synthetic feed, not yet on a real person's webcam; tell me how it plays for you.</p>
 
-<div class="box">
-<form data-app="skyshove" data-kind="want"><label>Want more games like this? Name the one you would play, or the exercise you would turn into one.<textarea name="text" rows="3" maxlength="2000" placeholder="Your answer, in a line or two. Leave an email below if you want a reply."></textarea></label><button>Send</button> <span class="sent"></span></form>
-<form id="subscribe" data-app="skyshove" data-kind="subscribe" data-done="You are in. A short welcome email arrives within a day."><label>Get my next build first<input type="email" name="email" placeholder="you@example.com" required></label><p class="note">One email when I ship something new, including the complete version of Skyshove: what I built, the real numbers and a one-click vote on what I build next. Founder price if anything ever goes paid.</p><button>Subscribe</button> <span class="sent"></span></form>
-<form data-app="skyshove" data-kind="feedback"><label>Feedback, a bug or an idea for it<textarea name="text" rows="3" maxlength="2000" placeholder="What happened, or what it should do."></textarea></label><button>Send</button> <span class="sent"></span></form>
-<p class="note">The ♥, email and text boxes send what you enter, and which page it came from, to a Google Form only I read. Nothing else is collected and nothing is published. An email gets a welcome, then one email per new build; every email has a one-click unsubscribe.</p></div>
-<footer><p>By <a href="https://denzil10.github.io/">Denzil Nelson</a>, AI Engineer · <a href="https://github.com/Denzil10/lab">source</a></p></footer>
+<p class="links"><a href="https://github.com/Denzil10/lab/tree/main/skyshove">Source code</a><a href="https://denzil10.github.io/blog/webcam-games-no-headset/">The write-up</a></p>
+<div class="asks" id="next"><p><button data-app="skyshove" data-vote="like">Build more of this</button></p><form data-app="skyshove" data-kind="feedback"><label>Which hands-only game should come next, or what would make this one better?<textarea name="text" rows="3" maxlength="2000" placeholder="A wish, a bug, anything"></textarea></label><button>Send</button> <span class="sent"></span></form><form id="subscribe" data-app="skyshove" data-kind="subscribe" data-done="You are on the list."><label for="email">One email when something new is live</label><div class="row"><input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required><button>Join</button></div><p class="note">You get a short hello, then one email per new thing. Every email has an unsubscribe link.</p><span class="sent"></span></form><p class="note">Votes, notes and emails go to a private Google Form, with the name of the page they came from. Nothing is published and nothing else is collected.</p></div>
+<footer><p>By <a href="https://denzil10.github.io/">Denzil Nelson</a>, AI Engineer</p></footer>
 </main>
 <script src="../signals.js"></script>
 </body>
