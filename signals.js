@@ -6,25 +6,45 @@
     for (const [k, v] of Object.entries(fields)) body.set(ENTRY[k], v);
     return fetch(FORM, {method: "POST", mode: "no-cors", body});
   };
-  for (const b of document.querySelectorAll("button[data-vote]")) {
-    const kind = b.dataset.vote, key = `lab-${kind === "like" ? "liked" : kind}:${b.dataset.app}`, label = b.textContent;
-    const done = () => { b.disabled = true; b.textContent = "Voted, thank you"; };
-    if (localStorage.getItem(key)) done();
-    b.addEventListener("click", () => {
-      done();  // before the request, so a double tap sends one vote
-      send(b.dataset.app, kind).then(() => localStorage.setItem(key, "1"),
-        () => { b.disabled = false; b.textContent = label; });
+  // The page's one text line is closed until a vote or "Suggest an idea" opens it.
+  const line = document.querySelector("form.line");
+  const openLine = from => {
+    line.querySelector("label").textContent = from.dataset.line;
+    line.querySelector(".row").hidden = false;
+    line.querySelector(".sent").textContent = "";
+    line.hidden = false;
+  };
+  // One vote per visitor and page. Tapping the other thumb sends a new row that names the vote it replaces.
+  for (const box of document.querySelectorAll("[data-votes]")) {
+    const app = box.dataset.votes, key = `lab-vote:${app}`, thumbs = [...box.querySelectorAll("button")];
+    let cast = localStorage.getItem(key) || (localStorage.getItem(`lab-liked:${app}`) ? "like" : localStorage.getItem(`lab-want:${app}`) ? "want" : "");
+    const mark = kind => thumbs.forEach(b => b.setAttribute("aria-pressed", String(!!kind && (b.dataset.vote === "down") === (kind === "down"))));
+    let last = Promise.resolve();
+    mark(cast);
+    for (const b of thumbs) b.addEventListener("click", () => {
+      const kind = b.dataset.vote;
+      mark(kind);
+      openLine(b);
+      last = last.then(async () => {  // one at a time, so quick taps are sent in order
+        if (cast && (cast === "down") === (kind === "down")) return;
+        await send(app, kind, cast ? {text: `instead of ${cast}`} : {});
+        cast = kind;
+        localStorage.setItem(key, kind);
+      }).catch(() => mark(cast));
     });
+  }
+  for (const b of document.querySelectorAll("button.quiet")) {
+    b.addEventListener("click", () => { openLine(b); line.elements.text.focus(); });
+    if (location.hash === "#" + b.id) openLine(b);
   }
   // Share: the phone's own share sheet, a copied link elsewhere. Sends no signal.
   for (const b of document.querySelectorAll("button[data-share]")) {
-    const url = b.dataset.share, sheet = navigator.share && matchMedia("(pointer: coarse)").matches;
-    if (!sheet) b.textContent = "Copy link";
+    const url = b.dataset.share, said = b.nextElementSibling, sheet = navigator.share && matchMedia("(pointer: coarse)").matches;
     b.addEventListener("click", async () => {
       if (sheet) return navigator.share({title: document.title, url}).catch(() => {});  // closed without sharing
-      try { await navigator.clipboard.writeText(url); b.textContent = "Link copied"; }
+      try { await navigator.clipboard.writeText(url); said.textContent = "Link copied"; }
       catch { prompt("Copy this link", url); }
-      setTimeout(() => { b.textContent = "Copy link"; }, 2000);
+      setTimeout(() => { said.textContent = ""; }, 2000);
     });
   }
   for (const f of document.querySelectorAll("form[data-kind]")) {
@@ -36,11 +56,14 @@
       const note = f.querySelector(".sent");
       send(f.dataset.app, f.dataset.kind, fields).then(() => {
         f.reset();
-        note.textContent = f.dataset.done || "Sent. Thank you.";
+        f.querySelector(".row").hidden = true;
+        note.textContent = f.dataset.done;
         if (f.dataset.kind === "subscribe") localStorage.setItem("lab-subscribed", "1");
       }, () => { note.textContent = "Could not send; try again."; });
     });
   }
+  for (const v of document.querySelectorAll("video[autoplay]"))
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { v.autoplay = false; v.pause(); }
   // The unsubscribe link in each email carries the address: send it on load.
   const unsub = document.querySelector('form[data-kind="unsubscribe"]');
   const email = new URLSearchParams(location.search).get("email");

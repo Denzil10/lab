@@ -32,6 +32,6 @@
 <path d="M542 330 L700 300" stroke="#1d1f24" stroke-width="2"/><text x="710" y="292" font-size="30" font-weight="700">Face and voice</text><text x="710" y="326" font-size="22" fill="#4f4e4a">an old Android phone: screen, mic, speaker</text>
 <path d="M606 470 L700 480" stroke="#1d1f24" stroke-width="2"/><text x="710" y="472" font-size="30" font-weight="700">Legs</text><text x="710" y="506" font-size="22" fill="#4f4e4a">two motors, a caster, a small controller</text>
 <text x="60" y="78" font-size="40" font-weight="800">Roam</text><text x="60" y="110" font-size="22" fill="#4f4e4a">concept render, not built yet</text>
-<text x="710" y="580" font-size="22" fill="#4f4e4a">Brain: the agent setup that already runs my Mac</text>
+<text x="710" y="566" font-size="22" fill="#4f4e4a">Brain: the agent setup</text><text x="710" y="594" font-size="22" fill="#4f4e4a">that already runs my Mac</text>
 </g>
 </svg>

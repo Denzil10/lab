@@ -4,39 +4,59 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tools: free things Denzil Nelson builds in public</title>
-<meta name="description" content="Free tools I build in public: apps, games and experiments. Tell me what to build next.">
+<meta name="description" content="Free tools I build in public: apps, games and experiments. Suggest the next one.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Tools: free things Denzil Nelson builds in public">
-<meta property="og:description" content="Free tools I build in public: apps, games and experiments. Tell me what to build next.">
+<meta property="og:description" content="Free tools I build in public: apps, games and experiments. Suggest the next one.">
 <meta property="og:url" content="https://denzil10.github.io/lab/">
 <link rel="canonical" href="https://denzil10.github.io/lab/">
 <style>
 :root { --bg: #fbfaf7; --panel: #f2f0ea; --line: #dcd9d0; --ink: #0d0d0c; --ink-2: #4f4e4a; --ink-3: #7a7973; --accent: #2a78d6; --warm: #c4501f; color-scheme: light; }
 @media (prefers-color-scheme: dark) { :root { --bg: #171716; --panel: #212120; --line: #363633; --ink: #f0efea; --ink-2: #c3c2b8; --ink-3: #8e8d85; --accent: #6da7ec; --warm: #f08a5d; color-scheme: dark; } }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 ui-sans-serif, -apple-system, "Segoe UI", sans-serif; }
-main { max-width: 720px; margin: 0 auto; padding: 48px 20px 64px; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
 a { color: var(--accent); }
 h1 { font: 600 40px/1.1 "Iowan Old Style", Palatino, Georgia, serif; margin: 0 0 12px; letter-spacing: -0.02em; }
-.lede { color: var(--ink-2); margin: 0 0 28px; }
-ul { list-style: none; padding: 0; display: grid; gap: 12px; }
-li { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; }
-li a { font-weight: 600; font-size: 19px; }
-li span { float: right; font: 12px ui-monospace, Menlo, monospace; color: var(--ink-3); }
-li p { margin: 6px 0 0; color: var(--ink-2); }
+.lede { color: var(--ink-2); font-size: 19px; line-height: 1.5; margin: 0 0 24px; }
+main.wide { max-width: 980px; }
+[hidden] { display: none !important; }
+.back { font-size: 14px; margin: 0 0 16px; }
+.back a { color: var(--ink-3); text-decoration: none; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 32px 24px; margin: 0 0 40px; }
+.card { position: relative; color: var(--ink); text-decoration: none; }
+.card img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); box-sizing: border-box; background: var(--panel); }
+.card:hover img { border-color: var(--accent); }
+.card strong { display: block; margin: 12px 0 2px; font: 600 22px/1.2 "Iowan Old Style", Palatino, Georgia, serif; }
+.card span { display: block; color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+.card em { position: absolute; top: 10px; right: 10px; padding: 2px 10px; border-radius: 99px; background: var(--bg); color: var(--warm); font: 600 13px/1.6 ui-sans-serif, -apple-system, sans-serif; }
 button { font: inherit; font-size: 15px; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
-.top { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 28px; }
-.top button, .top a { font: inherit; font-weight: 600; padding: 10px 20px; border-radius: 8px; }
-.main, button.main { background: var(--ink); color: var(--bg); border: 1px solid var(--ink); text-decoration: none; }
-a.main:hover, button.main:not(:disabled):hover { background: var(--accent); border-color: var(--accent); }
-button[data-vote="like"] { border-color: var(--warm); color: var(--warm); font-weight: 600; padding: 10px 20px; }
-button:disabled { cursor: default; opacity: 0.8; }
-form { margin: 0 0 28px; }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 24px; }
+.main { font: inherit; font-weight: 600; padding: 10px 28px; border-radius: 8px; background: var(--ink); color: var(--bg); border: 1px solid var(--ink); text-decoration: none; }
+.main:hover { background: var(--accent); border-color: var(--accent); }
+button[data-share] { display: inline-flex; padding: 12px; }
+.vote h2 { margin: 0 0 14px; }
+.vote button[data-vote] { display: inline-flex; padding: 14px 26px; }
+.vote button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+button.quiet { border: 0; background: none; padding: 10px 0; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
+form { margin: 0; }
+.line { margin: 0 0 28px; }
 label { display: block; font-weight: 600; margin-bottom: 6px; }
-textarea, input { display: block; width: 100%; box-sizing: border-box; margin: 6px 0 8px; font: inherit; font-weight: 400; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
-.sent { color: var(--ink-3); font-size: 14px; }
+input { width: 100%; box-sizing: border-box; font: inherit; font-weight: 400; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+.sent, .said { color: var(--ink-2); font-size: 15px; }
 .row { display: flex; gap: 8px; }
-.row input { flex: 1; min-width: 0; margin: 0; }
-form .note { margin: 6px 0 0; }
+.row input { flex: 1; min-width: 0; }
+.newsletter { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 32px; }
+.newsletter h2 { margin: 0 0 4px; }
+.newsletter p { margin: 0 0 14px; color: var(--ink-2); }
+.newsletter .row { max-width: 460px; }
+.hero { display: flex; justify-content: center; gap: 16px; margin: 0 0 24px; }
+.hero img { min-width: 0; max-width: 100%; max-height: 450px; border-radius: 10px; border: 1px solid var(--line); box-sizing: border-box; }
+.steps { margin: 0 0 32px; padding-left: 24px; }
+.steps li { margin: 0 0 8px; padding-left: 4px; }
+.built { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 0 32px; }
+.built summary { padding: 14px 0; font-weight: 600; cursor: pointer; }
+.built > :last-child { margin-bottom: 24px; }
+.note { margin: 6px 0 0; }
 .asks { border-top: 1px solid var(--line); padding-top: 28px; margin-top: 48px; }
 .asks > p:first-child { margin: 0 0 28px; }
 .note { color: var(--ink-3); font-size: 13px; }
@@ -48,13 +68,23 @@ figure { margin: 0; }
 .pitches { display: grid; gap: 10px; margin: 0 0 24px; }
 .pitches p { margin: 0; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: var(--ink-2); font-size: 15px; }
 .pitches b { color: var(--ink); }
-video { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #000; }
+video { display: block; width: 100%; box-sizing: border-box; margin: 0 0 24px; border-radius: 10px; border: 1px solid var(--line); background: #000; }
 .cap { color: var(--ink-2); font-size: 14px; margin: 6px 0 24px; font-style: italic; }
 h2 { font: 600 24px/1.2 "Iowan Old Style", Palatino, Georgia, serif; margin: 36px 0 10px; }
 table { border-collapse: collapse; font-size: 15px; margin: 12px 0; width: 100%; }
 th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
-figure.dia { margin: 26px 0 8px; overflow-x: auto; }
-figure.dia svg { width: 100%; min-width: 600px; height: auto; display: block; }
+figure.dia { margin: 26px 0 8px; }
+figure.dia svg { width: 100%; height: auto; display: block; }
+.flow { display: none; font-size: 15px; line-height: 1.45; }
+.flow .box { margin-top: 8px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink-2); }
+.flow .model { border: 2px solid var(--accent); }
+.flow .gate { border: 2px solid var(--warm); }
+.flow .then { position: relative; margin-top: 28px; }
+.flow .then::before { content: "↓" / ""; position: absolute; top: -27px; left: 14px; color: var(--ink-3); font-size: 17px; }
+.flow .apart { margin-top: 24px; }
+.flow b { display: block; color: var(--ink); }
+.flow p { margin: 14px 0 0; color: var(--ink-2); }
+@media (max-width: 680px) { figure.dia svg { display: none; } .flow { display: block; } }
 .dia text { fill: var(--ink); font: 600 13px ui-sans-serif, -apple-system, sans-serif; }
 .dia text.s { fill: var(--ink-2); font-weight: 400; font-size: 12px; }
 .dia text.w { fill: #fff; font-weight: 600; font-size: 12px; }
@@ -68,11 +98,13 @@ footer { margin-top: 48px; color: var(--ink-3); font-size: 13px; }
 </style>
 </head>
 <body>
-<main>
+<main class="wide">
 <h1>Tools</h1>
-<p class="lede">Free tools I build in public: apps, games and experiments, some useful, some just fun.</p>
-<ul><li><a href="skyshove/">Skyshove</a><span>2026-12-14</span><p>Climb a spiral of sky islands by pushing the ground and pillars with your bare hands. A laptop webcam is the only controller: no headset, no install.</p></li><li><a href="deck/">Deck</a><span>2026-12-14</span><p>My phone runs my Mac: trackpad, an Xbox-style gamepad for browser games, media control for any tab, windows and AI sessions, each tap answered in well under a second.</p></li><li><a href="night-shift/">Night Shift</a><span>2026-12-14</span><p>How my AI coding sessions keep working while I am away: an always-on orchestrator steered from the phone, a watchdog, a backlog that respects usage limits, and guards that keep the Mac awake and unblocked.</p></li><li><a href="roam/">Roam</a><span>2026-12-14</span><p>A security camera for eyes, an old phone for a face and voice, two wheels, and the AI agent that already runs my Mac as its brain. Concept and design; nothing built as a robot yet.</p></li><li><a href="other-line/">The Other Line</a><span>2026-12-14</span><p>Pick the checkout line you&#x27;d join, then watch every line play out with a ghost of you in each, so you see exactly where you would have finished. Five trips a day, the same store for everyone.</p></li><li><a href="snack-bouncer/">Snack Bouncer</a><span>2026-10-27</span><p>Blocks the pay button in shopping and food-delivery apps while junk food sits in the cart; take it out and you&#x27;re in. On-device, no internet permission.</p></li></ul>
-<div class="asks" id="next"><form data-app="lab" data-kind="idea"><label>What should I build next?<textarea name="text" rows="3" maxlength="2000" placeholder="A wish, a bug, anything"></textarea></label><button>Send</button> <span class="sent"></span></form><form id="subscribe" data-app="lab" data-kind="subscribe" data-done="You are on the list."><label for="email">One email when something new is live</label><div class="row"><input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required><button>Join</button></div><p class="note">Your address is used only for this list. Every email has an unsubscribe link.</p><span class="sent"></span></form><p class="note">Votes, notes and emails go to a private Google Form, with the name of the page they came from. Nothing is published and nothing else is collected.</p></div>
+<p class="lede">Apps, games and experiments I build in public.</p>
+<div class="cards"><a class="card" href="skyshove/"><img src="skyshove/poster.jpg" alt=""><strong>Skyshove</strong><span>Climb sky islands by pushing off them with your bare hands. You need a laptop with a webcam, nothing else.</span></a><a class="card" href="other-line/"><img src="other-line/race.png" alt="" style="object-position:50% 0"><strong>The Other Line</strong><span>Pick the checkout line you&#x27;d join, then watch every line race with a ghost of you in each.</span></a><a class="card" href="snack-bouncer/"><img src="snack-bouncer/before.png" alt="" style="object-position:50% 100%"><strong>Snack Bouncer</strong><span>An Android app that blocks the pay button while junk food is in your cart. Take it out and you&#x27;re in.</span></a><a class="card" href="deck/"><img src="deck/phone.svg" alt=""><strong>Deck</strong><span>My phone runs my Mac: trackpad, game controller and media remote on one screen. My own build, not public yet.</span></a><a class="card" href="night-shift/"><img src="night-shift/night.svg" alt=""><strong>Night Shift</strong><span>My AI coding sessions keep working while I sleep, steered from my phone. My own setup, not a product.</span></a><a class="card" href="roam/"><img src="roam/render.svg" alt=""><em>Idea</em><strong>Roam</strong><span>A home robot made from a security camera, an old phone and two wheels, with the AI agent on my Mac as its brain. Not built yet.</span></a></div>
+<p class="act"><button class="quiet" id="next" data-line="What should I build?">Suggest an idea</button></p>
+<form class="line" data-app="lab" data-kind="idea" data-done="Got it, thank you." hidden><label for="text"></label><div class="row"><input id="text" name="text" maxlength="2000" autocomplete="off" required><button>Send</button></div><span class="sent" role="status"></span></form>
+<section class="newsletter"><h2>Newsletter</h2><p>New projects, updates and what I learn building them.</p><form data-app="lab" data-kind="subscribe" data-done="You are subscribed. Thank you."><div class="row"><input type="email" name="email" aria-label="Email" placeholder="you@example.com" autocomplete="email" required><button>Subscribe</button></div><span class="sent" role="status"></span></form></section>
 <footer><p>By <a href="https://denzil10.github.io/">Denzil Nelson</a>, AI Engineer</p></footer>
 </main>
 <script src="signals.js"></script>

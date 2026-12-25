@@ -9,9 +9,9 @@ Free tools I build in public: apps, games and experiments. Live at https://denzi
 - [Roam](https://denzil10.github.io/lab/roam/) ([source](roam/)): A security camera for eyes, an old phone for a face and voice, two wheels, and the AI agent that already runs my Mac as its brain. Concept and design; nothing built as a robot yet.
 - [The Other Line](https://denzil10.github.io/lab/other-line/) ([source](https://github.com/Denzil10/other-line)): Pick the checkout line you'd join, then watch every line play out with a ghost of you in each, so you see exactly where you would have finished. Five trips a day, the same store for everyone.
 
-## What next? You decide
-Each page has one vote button and one box for what you would change; [the Tools page](https://denzil10.github.io/lab/#next) takes ideas for new ones, and one email line covers everything new.
+## What next?
+Every page ends with one question to vote on. You can also [suggest an idea](https://denzil10.github.io/lab/#next), or subscribe to the newsletter: new projects, updates and what I learn building them.
 
-Votes, notes and emails go to a private Google Form, with the name of the page they came from. Nothing is published and nothing else is collected. MIT licensed.
+MIT licensed.
 
 — [Denzil Nelson](https://denzil10.github.io/) · [blog](https://denzil10.github.io/blog/)

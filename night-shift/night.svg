@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="-apple-system, 'Segoe UI', sans-serif" role="img" aria-label="Drawing: at night a phone sends a task, and a laptop shows AI sessions still working, one just restarted.">
+<defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#1a2140"/></linearGradient></defs>
+<rect width="1200" height="630" fill="url(#n)"/>
+<g fill="#cdd6ee"><circle cx="90" cy="80" r="2"/><circle cx="430" cy="60" r="2.5"/><circle cx="470" cy="190" r="2"/><circle cx="860" cy="50" r="2"/><circle cx="1010" cy="38" r="2.5"/><circle cx="60" cy="300" r="2"/></g>
+<path d="M1108 52a44 44 0 1 0 34 66a36 36 0 0 1-34-66z" fill="#f3e3b0"/>
+<rect x="140" y="90" width="230" height="450" rx="30" fill="#05070d" stroke="#3a4668" stroke-width="3"/>
+<text x="255" y="165" fill="#e8ecf5" font-size="44" font-weight="600" text-anchor="middle">03:00</text>
+<rect x="176" y="215" width="172" height="78" rx="16" fill="#2a78d6"/><text x="194" y="248" fill="#fff" font-size="19">Fix the tests,</text><text x="194" y="273" fill="#fff" font-size="19">then the docs</text>
+<rect x="160" y="315" width="150" height="50" rx="16" fill="#1d2536"/><text x="178" y="347" fill="#e8ecf5" font-size="19">On it.</text>
+<path d="M392 315h92" stroke="#6da7ec" stroke-width="4" stroke-dasharray="3 12" stroke-linecap="round"/><path d="M482 303l14 12-14 12" fill="none" stroke="#6da7ec" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="520" y="130" width="580" height="370" rx="18" fill="#0d1220" stroke="#3a4668" stroke-width="3"/><path d="M470 512h680l-26 28H496z" fill="#3a4668"/>
+<rect x="560" y="172" width="500" height="58" rx="10" fill="#1d2536"/><circle cx="590" cy="201" r="8" fill="#5cc27e"/><text x="614" y="208" fill="#e8ecf5" font-size="21" font-weight="600">Orchestrator</text><text x="1036" y="208" fill="#93a0b8" font-size="19" text-anchor="end">handing out work</text><rect x="560" y="248" width="500" height="58" rx="10" fill="#1d2536"/><circle cx="590" cy="277" r="8" fill="#5cc27e"/><text x="614" y="284" fill="#e8ecf5" font-size="21" font-weight="600">Tests</text><text x="1036" y="284" fill="#93a0b8" font-size="19" text-anchor="end">working</text><rect x="560" y="324" width="500" height="58" rx="10" fill="#1d2536"/><circle cx="590" cy="353" r="8" fill="#f0b35d"/><text x="614" y="360" fill="#e8ecf5" font-size="21" font-weight="600">Docs</text><text x="1036" y="360" fill="#93a0b8" font-size="19" text-anchor="end">restarted</text><rect x="560" y="400" width="500" height="58" rx="10" fill="#1d2536"/><circle cx="590" cy="429" r="8" fill="#6b7894"/><text x="614" y="436" fill="#e8ecf5" font-size="21" font-weight="600">Backlog</text><text x="1036" y="436" fill="#93a0b8" font-size="19" text-anchor="end">waiting its turn</text>
+<text x="60" y="600" fill="#93a0b8" font-size="19">Drawing, not a screenshot</text>
+</svg>
